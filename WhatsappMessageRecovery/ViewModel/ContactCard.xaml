@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:converter="clr-namespace:WhatsappMessageRecovery.Converter"
+    x:Class="WhatsappMessageRecovery.ViewModel.ContactCard" InputTransparent="True">
+    <ContentView.Resources>
+        <ResourceDictionary>
+            <converter:DateTimeToShortStringConverter x:Key="DateTimeConverter"/>
+        </ResourceDictionary>
+    </ContentView.Resources>
+
+    <Frame BorderColor="DarkBlue" Margin="10" Padding="15" BackgroundColor="White">
+        <Grid ColumnDefinitions="*,Auto" >
+            <VerticalStackLayout >
+                
+                <Grid>
+                    <Label Text="{Binding From}" Margin="0, 0,0,10" TextColor="Black" FontSize="18" FontAttributes="Bold"/>
+                    <Label Text=">" HorizontalOptions="End">
+                    </Label>
+                </Grid>
+
+                <Grid>
+                    <Label Text="{Binding Messages[0].Text}" FontSize="18" TextColor="LightBlue"/>
+                    <Label HorizontalOptions="End" Text="{Binding Messages[0].Timestamp, Converter={StaticResource DateTimeConverter}}" FontSize="18" TextColor="LightBlue"/>
+                </Grid>
+            </VerticalStackLayout>
+
+            <Label Grid.Column="1"
+                   Text="{Binding LastMessageTime, StringFormat='{0:HH:mm}'}"
+                   VerticalOptions="Start"
+                   TextColor="Green"/>
+        </Grid>
+    </Frame>
+
+</ContentView>

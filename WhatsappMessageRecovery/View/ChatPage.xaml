@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodel="clr-namespace:WhatsappMessageRecovery.ViewModel"
+             x:Class="WhatsappMessageRecovery.View.ChatPage"
+             Title="{Binding Contact.From}"
+             xmlns:converter="clr-namespace:WhatsappMessageRecovery.Converter"
+             BackgroundColor="{DynamicResource White}">
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <converter:DateTimeToShortStringConverter x:Key="DateTimeConverter"/>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="*,Auto">
+        <CollectionView ItemsSource="{Binding Messages}"
+                        x:Name="MessagesView"
+                        BackgroundColor="Gray">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame CornerRadius="10" Padding="10" Margin="5" BorderColor="DarkBlue"
+                           BackgroundColor="White">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"></ColumnDefinition>
+                                <ColumnDefinition Width="auto" ></ColumnDefinition>
+                            </Grid.ColumnDefinitions>
+                            <Label Grid.Column="0" Text="{Binding Text}" TextColor="Black"/>
+                            <Label Grid.Column="1" Text="{Binding Timestamp, Converter={converter:ChatPageDateConverter}}" TextColor="Black"/>
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

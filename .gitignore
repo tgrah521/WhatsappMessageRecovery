@@ -1,0 +1,83 @@
+# =========================
+# .NET / C#
+# =========================
+bin/
+obj/
+[Bb]in/
+[Oo]bj/
+
+*.user
+*.rsuser
+*.suo
+*.userosscache
+*.sln.docstates
+
+# =========================
+# Visual Studio
+# =========================
+.vs/
+.vscode/
+
+# Visual Studio Code
+.history/
+*.code-workspace
+
+# =========================
+# MAUI / Xamarin
+# =========================
+*.apk
+*.aab
+*.ipa
+*.app
+
+# Android
+**/android/bin/
+**/android/obj/
+**/*.keystore
+
+# iOS / MacCatalyst
+**/iOS/bin/
+**/iOS/obj/
+**/*.app
+**/*.dSYM/
+
+# =========================
+# Rider / JetBrains
+# =========================
+.idea/
+*.sln.iml
+
+# =========================
+# OS files
+# =========================
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# =========================
+# Logs & temp
+# =========================
+*.log
+*.tmp
+*.bak
+*.swp
+
+# =========================
+# NuGet
+# =========================
+packages/
+.nuget/NuGet.exe
+.nuget/NuGet.Config
+.nuget/NuGet.targets
+
+# =========================
+# Publish output
+# =========================
+publish/
+
+# =========================
+# Resharper
+# =========================
+_ReSharper*/
+*.[Rr]e[Ss]harper
