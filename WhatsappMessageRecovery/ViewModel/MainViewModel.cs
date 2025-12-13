@@ -14,53 +14,55 @@ using WhatsappMessageRecovery.Platforms.Android;
 
 namespace WhatsappMessageRecovery.ViewModel
 {
-    public class MainViewModel : INotifyPropertyChanged
+    public class MainViewModel : BaseViewModel, INotifyPropertyChanged
     {
         public ObservableCollection<Contact> Contacts { get; set; } = new ObservableCollection<Contact>();
 
-        public MainViewModel(MessageService messageService)
+        private MessageService messageService;
+
+        public MainViewModel(MessageService _messageService)
         {
+            this.messageService = _messageService;
+
 #if ANDROID
             NotificationListener.OnMessageReceived += () =>
             {
-                MainThread.BeginInvokeOnMainThread(() =>
+                            MainThread.BeginInvokeOnMainThread(() =>
                 {
-                    LoadMessages(messageService);
+                    RefreshContactList();
                 });
+                
             };
-            LoadMessages(messageService);
+
+
+            messageService.RefreshContacts += RefreshContactList;
+
+            RefreshContactList();
+
 #endif
         }
 
-
-        public void LoadMessages(MessageService messageService)
+        private void RefreshContactList()
         {
-            try
+            MainThread.BeginInvokeOnMainThread(() =>
             {
-                MainThread.BeginInvokeOnMainThread(() =>
-                {
-                    Contacts.Clear();
-                    var temp = new ObservableCollection<Contact>(messageService.LoadContacts());
-                    Console.WriteLine("ContactSize: "+ Contacts.Count);
-                    foreach (var c in temp)
-                    {
-                        if (c.Messages != null && c.Messages.Count > 0)
-                        {
-                            c.Messages = new ObservableCollection<Message>
-                    {
-                        c.Messages[^1]
-                    };
-                        }
+                Contacts.Clear();
 
-                        Contacts.Add(c);
+                foreach (var c in messageService.LoadContacts())
+                {
+                    if (c.Messages != null && c.Messages.Count > 0)
+                    {
+                        c.Messages = new ObservableCollection<Message>
+                {
+                    c.Messages[^1]
+                };
                     }
-                });
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine("Read error: " + ex.Message);
-            }
+
+                    Contacts.Add(c);
+                }
+            });
         }
+
 
 
         public event PropertyChangedEventHandler PropertyChanged;

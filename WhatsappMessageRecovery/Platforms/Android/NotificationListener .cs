@@ -22,12 +22,12 @@ namespace WhatsappMessageRecovery.Platforms.Android
     {
         public static Action? OnMessageReceived;
 
-        private List<Message> _lastReceivedMessages = new List<Message>();
-
         public override void OnNotificationPosted(StatusBarNotification sbn)
         {
 #if ANDROID
             var package = sbn.PackageName;
+            bool isSaved = false;
+            Console.WriteLine("Message received");
             if (!package.Equals("com.whatsapp", System.StringComparison.OrdinalIgnoreCase))
                 return;
 
@@ -35,6 +35,7 @@ namespace WhatsappMessageRecovery.Platforms.Android
             long ts = sbn.Notification.When;
             long postTs = sbn.PostTime;
             string contactName = extras.GetCharSequence("android.title")?.ToString();
+            Console.WriteLine($"{contactName}");
             if (string.IsNullOrWhiteSpace(contactName) || ExcludeContact(contactName))
                 return;
 
@@ -46,35 +47,14 @@ namespace WhatsappMessageRecovery.Platforms.Android
                 if (text.IndexOf("neue Nachrichten", System.StringComparison.OrdinalIgnoreCase) >= 0
                     || text.IndexOf("new messages", System.StringComparison.OrdinalIgnoreCase) >= 0)
                     return;
-                if (DuplicateCheck(text))
-                    return;
-
+                Console.WriteLine($"{from} {text}");
                 SaveMessage(from, text);
             }
 
             try
             {
                 var parcelables = extras.GetParcelableArray("android.messages");
-                if (parcelables != null && parcelables.Length > 0)
-                {
-                    foreach (var p in parcelables)
-                    {
-                        if (p is Bundle bundle)
-                        {
-                            string text = bundle.GetCharSequence("text")?.ToString()
-                                          ?? bundle.GetCharSequence("android.text")?.ToString();
-                            string sender = bundle.GetCharSequence("sender")?.ToString()
-                                            ?? bundle.GetCharSequence("android.title")?.ToString();
 
-                            ValidCheck(sender ?? contactName, text);
-                        }
-                        else
-                        {
-                            ValidCheck(contactName, p?.ToString());
-                        }
-                    }
-                    return;
-                }
                 string textFallback = extras.GetCharSequence("android.text")?.ToString();
                 ValidCheck(contactName, textFallback);
             }
@@ -122,7 +102,6 @@ namespace WhatsappMessageRecovery.Platforms.Android
                 contacts.Add(newContact);
             }
 
-            AddLastReceivedMessage(newMessage);
             string output = JsonConvert.SerializeObject(contacts, Formatting.Indented);
             System.IO.File.WriteAllText(filePath, output);
 
@@ -132,21 +111,6 @@ namespace WhatsappMessageRecovery.Platforms.Android
         private bool ExcludeContact(string contact)
         {
             return (contact == "Whatsapp" || contact == "Backup wird erstellt" || contact == "Backup konnte nicht abgeschlossen werden") ;
-        }
-
-        private bool DuplicateCheck(string text)
-        {
-            return _lastReceivedMessages.Any(m => m.Text.Equals(text, StringComparison.OrdinalIgnoreCase));
-        }
-
-        private void AddLastReceivedMessage(Message message)
-        {
-            if (_lastReceivedMessages.Count == 10)
-            {
-                _lastReceivedMessages.RemoveAt(0); 
-            }
-
-            _lastReceivedMessages.Add(message);
         }
 
 

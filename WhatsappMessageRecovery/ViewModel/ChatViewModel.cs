@@ -12,19 +12,48 @@ namespace WhatsappMessageRecovery.ViewModel
 
         public event Action ScrollToEndRequested;
 
-        public void Initialize(string from, MessageService messageService)
+        public ICommand DeleteContactCommand { get; }
+        private Contact _contact;
+
+        private MessageService messageService;
+
+        public ChatViewModel()
         {
-            Contact contact = messageService.GetContact(from);
-            if (contact != null)
+            DeleteContactCommand = new Command(DeleteContact);
+        }
+
+        public void Initialize(string from, MessageService _messageService)
+        {
+            messageService = _messageService;
+            _contact = _messageService.GetContact(from);
+            if (_contact != null)
             {
                 Messages.Clear();
-                foreach (var msg in contact.Messages)
+                foreach (var msg in _contact.Messages)
                 {
                     Messages.Add(msg);
                 }
             }
             ScrollToEndRequested?.Invoke();
             Console.WriteLine($"Called!: {Messages.Count}");
+        }
+
+        private async void DeleteContact()
+        {
+            if (_contact == null)
+                return;
+
+            bool confirm = await Shell.Current.DisplayAlert(
+                "Kontakt löschen",
+                $"Willst du die Unterhaltung mit {_contact.From} wirklich löschen?",
+                "Ja",
+                "Abbrechen");
+
+            if (!confirm)
+                return;
+            messageService.DeleteContact(_contact);
+
+            await Shell.Current.GoToAsync("..");
         }
 
 

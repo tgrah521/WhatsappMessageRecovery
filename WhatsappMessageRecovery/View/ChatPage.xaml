@@ -5,32 +5,37 @@
              x:Class="WhatsappMessageRecovery.View.ChatPage"
              Title="{Binding Contact.From}"
              xmlns:converter="clr-namespace:WhatsappMessageRecovery.Converter"
-             BackgroundColor="{DynamicResource White}">
+             BackgroundColor="{StaticResource Gray900}">
     <ContentPage.Resources>
         <ResourceDictionary>
             <converter:DateTimeToShortStringConverter x:Key="DateTimeConverter"/>
         </ResourceDictionary>
     </ContentPage.Resources>
 
-    <Grid RowDefinitions="*,Auto">
-        <CollectionView ItemsSource="{Binding Messages}"
+    <Grid RowDefinitions="30,Auto">
+        <ImageButton
+                Source="trash.png" HorizontalOptions="EndAndExpand"
+    Grid.Row="0"
+    Command="{Binding DeleteContactCommand}" />
+            <CollectionView Grid.Row="1" ItemsSource="{Binding Messages}"
                         x:Name="MessagesView"
-                        BackgroundColor="Gray">
+                        BackgroundColor="{StaticResource Gray900}">
             <CollectionView.ItemTemplate>
                 <DataTemplate>
-                    <Frame CornerRadius="10" Padding="10" Margin="5" BorderColor="DarkBlue"
-                           BackgroundColor="White">
+                    <Frame CornerRadius="10" Padding="10" Margin="5"
+                           BackgroundColor="{StaticResource DarkGreen}">
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*"></ColumnDefinition>
                                 <ColumnDefinition Width="auto" ></ColumnDefinition>
                             </Grid.ColumnDefinitions>
-                            <Label Grid.Column="0" Text="{Binding Text}" TextColor="Black"/>
-                            <Label Grid.Column="1" Text="{Binding Timestamp, Converter={converter:ChatPageDateConverter}}" TextColor="Black"/>
+                            <Label Grid.Column="0" Text="{Binding Text}" TextColor="LightBlue"/>
+                            <Label Grid.Column="1" Text="{Binding Timestamp, Converter={converter:ChatPageDateConverter}}" TextColor="LightBlue"/>
                         </Grid>
                     </Frame>
                 </DataTemplate>
             </CollectionView.ItemTemplate>
         </CollectionView>
+
     </Grid>
 </ContentPage>

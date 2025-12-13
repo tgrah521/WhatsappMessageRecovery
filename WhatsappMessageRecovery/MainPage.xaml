@@ -2,8 +2,14 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:view="clr-namespace:WhatsappMessageRecovery.ViewModel"
              x:Class="WhatsappMessageRecovery.MainPage"
-             BackgroundColor="Gray">
-    <CollectionView
+             BackgroundColor="{StaticResource Gray900}">
+    <Grid RowDefinitions="50,*">
+        <Grid ColumnDefinitions="*,auto" BackgroundColor="{StaticResource Gray600}" Grid.Row="0" >
+            <Label FontAttributes="Bold" VerticalTextAlignment="Center" TextColor="{StaticResource DarkGreen}" Grid.Column="0" Text="Whatsapp Message Recovery"></Label>
+            <ImageButton Grid.Column="1" HorizontalOptions="Center" Source="settings.png"/>
+        </Grid>
+        <CollectionView
+        Grid.Row="1"
         x:Name="ContactsView"
                     ItemsSource="{Binding Contacts}"
                     SelectionMode="Single"
@@ -11,9 +17,10 @@
                     >
         <CollectionView.ItemTemplate>
             <DataTemplate>
-                <view:ContactCard ></view:ContactCard>
+                <view:ContactCard HeightRequest="110"></view:ContactCard>
             </DataTemplate>
         </CollectionView.ItemTemplate>
     </CollectionView>
+    </Grid>
 
 </ContentPage>

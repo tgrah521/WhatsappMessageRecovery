@@ -28,5 +28,4 @@ public partial class ChatPage : ContentPage
             MessagesView.ScrollTo(list.Count - 1, position: ScrollToPosition.End, animate: false);
         }
     }
-
 }

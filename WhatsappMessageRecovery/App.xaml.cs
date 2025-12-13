@@ -5,7 +5,7 @@
         public App()
         {
             InitializeComponent();
-            App.Current.UserAppTheme = AppTheme.Light;
+            App.Current.UserAppTheme = AppTheme.Dark;
         }
 
         protected override Window CreateWindow(IActivationState? activationState)

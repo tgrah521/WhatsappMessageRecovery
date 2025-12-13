@@ -26,6 +26,7 @@ namespace WhatsappMessageRecovery
             InitializeComponent();
             ViewModel = new MainViewModel(MessageService);
             BindingContext = ViewModel;
+            Console.WriteLine("INTIALIZE");
         }
 
         private async void ContactsView_SelectionChanged(object sender, SelectionChangedEventArgs e)
